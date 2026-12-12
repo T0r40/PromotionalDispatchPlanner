@@ -1,0 +1,67 @@
+{
+  "_version": "1.59.0",
+  "sap.app": {
+    "id": "com.logali.dispatch",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "applicationVersion": {"version": "1.0.0"},
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/",
+        "type": "OData",
+        "settings": {"odataVersion": "4.0"}
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {"desktop": true, "tablet": true, "phone": true}
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "com.logali.dispatch.view.App",
+      "type": "XML",
+      "id": "rootView",
+      "async": true
+    },
+    "dependencies": {
+      "minUI5Version": "1.136.0",
+      "libs": {
+        "sap.m": {},
+        "sap.f": {},
+        "sap.uxap": {},
+        "sap.ui.comp": {}
+      }
+    },
+    "models": {
+      "i18n": {"type": "sap.ui.model.resource.ResourceModel", "settings": {"bundleName": "com.logali.dispatch.i18n.i18n"}}
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.f.routing.Router",
+        "viewType": "XML",
+        "viewPath": "com.logali.dispatch.view",
+        "async": true,
+        "controlId": "app",
+        "controlAggregation": "pages"
+      },
+      "routes": [
+        {"name": "master", "pattern": "", "target": ["container", "master"]},
+        {"name": "plan", "pattern": "plan", "target": ["container", "master", "details"]}
+      ],
+      "targets": {
+        "container": {"viewName": "Container", "viewId": "container"},
+        "master": {
+          "viewName": "Master", "viewId": "master", "parent": "container",
+          "controlId": "layout", "controlAggregation": "beginColumnPages"
+        },
+        "details": {
+          "viewName": "Details", "viewId": "details", "parent": "container",
+          "controlId": "layout", "controlAggregation": "midColumnPages"
+        }
+      }
+    }
+  }
+}

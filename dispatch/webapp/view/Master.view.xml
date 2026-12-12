@@ -1,0 +1,69 @@
+<mvc:View
+    controllerName="com.logali.dispatch.controller.Master"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:fb="sap.ui.comp.filterbar">
+    <Page title="Tickets para despacho" busy="{data>/loading}">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <MessageStrip type="Information" showIcon="true"
+                    text="Filtra por ticket o cliente para consultar tickets activos y liberados."/>
+                <fb:FilterBar id="filterbar" search="onSearch" clear="onClear"
+                    showGoOnFB="true" showClearOnFB="true" useToolbar="true"
+                    showRestoreButton="false">
+                    <fb:filterGroupItems>
+                        <fb:FilterGroupItem groupName="__BASIC" name="Search"
+                            label="Buscar" visibleInFilterBar="true">
+                            <fb:control>
+                                <SearchField id="generalSearch" width="16rem"
+                                    placeholder="Ticket o cliente" search="onSearch"/>
+                            </fb:control>
+                        </fb:FilterGroupItem>
+                        <fb:FilterGroupItem groupName="__BASIC" name="Customer"
+                            label="Cliente" visibleInFilterBar="true">
+                            <fb:control>
+                                <Input id="customerInput" width="14rem"
+                                    showValueHelp="true" valueHelpRequest="onCustomerHelp"
+                                    editable="true" placeholder="Elegir cliente"/>
+                            </fb:control>
+                        </fb:FilterGroupItem>
+                        <fb:FilterGroupItem groupName="__BASIC" name="Dates"
+                            label="Fecha de solicitud" visibleInFilterBar="true">
+                            <fb:control>
+                                <DateRangeSelection id="dateRange" width="17rem"
+                                    displayFormat="dd/MM/yyyy" delimiter=" - "/>
+                            </fb:control>
+                        </fb:FilterGroupItem>
+                    </fb:filterGroupItems>
+                </fb:FilterBar>
+                <Table id="ticketsTable" mode="MultiSelect"
+                    items="{data>/tickets}" growing="true" growingThreshold="20"
+                    growingScrollToLoad="true" selectionChange="onSelectionChange"
+                    updateFinished="onUpdateFinished">
+                    <headerToolbar>
+                        <OverflowToolbar>
+                            <Title text="Tickets liberados ({data>/total})"/>
+                            <ToolbarSpacer/>
+                            <Button text="Preparar turno" type="Emphasized"
+                                enabled="{planner>/canPrepare}" press="onPrepare"/>
+                        </OverflowToolbar>
+                    </headerToolbar>
+                    <columns>
+                        <Column><Text text="Ticket"/></Column>
+                        <Column><Text text="Cliente"/></Column>
+                        <Column><Text text="Fecha"/></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <ObjectIdentifier title="{data>id}"/>
+                                <Text text="{data>customerName}"/>
+                                <Text text="{data>requestDate}"/>
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

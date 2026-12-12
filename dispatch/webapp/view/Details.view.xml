@@ -1,0 +1,99 @@
+<mvc:View
+    controllerName="com.logali.dispatch.controller.Details"
+    xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:uxap="sap.uxap">
+    <uxap:ObjectPageLayout id="planPage" showTitleInHeaderContent="true"
+        enableLazyLoading="false">
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+                <uxap:heading>
+                    <Title text="Plan del turno" level="H2"/>
+                </uxap:heading>
+                <uxap:actions>
+                    <Button text="Ampliar" press="onFullScreen"/>
+                    <Button icon="sap-icon://decline" tooltip="Cerrar plan" press="onClose"/>
+                </uxap:actions>
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+        <uxap:headerContent>
+            <VBox class="sapUiTinyMargin">
+                <ObjectStatus title="Ocupacion del turno"
+                    text="{planner>/occupancy} %" state="{planner>/capacityState}"/>
+                <ObjectStatus title="Saldo del turno" text="{planner>/balance} ST"
+                    state="{planner>/capacityState}"/>
+                <ProgressIndicator percentValue="{planner>/barPercent}"
+                    displayValue="{planner>/demand} ST solicitadas"/>
+            </VBox>
+        </uxap:headerContent>
+        <uxap:sections>
+            <uxap:ObjectPageSection title="Capacidad disponible">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection title="Cupo y validacion">
+                        <uxap:blocks>
+                            <VBox class="sapUiSmallMargin" busy="{planner>/loading}">
+                                <Label text="Cupo del turno (unidades)" labelFor="capacity"/>
+                                <Input id="capacity" type="Number" width="12rem"
+                                    value="{planner>/capacity}" liveChange="onCapacityChanged"/>
+                                <ObjectStatus text="{planner>/capacityText}"
+                                    state="{planner>/capacityState}"/>
+                                <Button text="Revisar propuesta" type="Emphasized"
+                                    enabled="{planner>/canReview}" press="onReview"/>
+                            </VBox>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+            <uxap:ObjectPageSection title="Demanda por material">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection title="Posiciones consolidadas">
+                        <uxap:blocks>
+                            <Table items="{planner>/materials}">
+                                <columns>
+                                    <Column><Text text="Material"/></Column>
+                                    <Column><Text text="Descripcion"/></Column>
+                                    <Column hAlign="End"><Text text="Cantidad"/></Column>
+                                    <Column><Text text="UM"/></Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{planner>material}"/>
+                                            <Text text="{planner>description}"/>
+                                            <ObjectNumber number="{planner>quantity}"/>
+                                            <Text text="{planner>unit}"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                                <footerText> </footerText>
+                            </Table>
+                            <HBox justifyContent="End" class="sapUiTinyMarginTop">
+                                <Title text="Total: {planner>/demand} ST" level="H4"/>
+                            </HBox>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+            <uxap:ObjectPageSection title="Seleccion del turno">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection title="Tickets seleccionados">
+                        <uxap:blocks>
+                            <Table items="{planner>/selectedTickets}">
+                                <columns>
+                                    <Column><Text text="Ticket"/></Column>
+                                    <Column><Text text="Cliente"/></Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{planner>id}"/>
+                                            <Text text="{planner>customerName}"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+        </uxap:sections>
+    </uxap:ObjectPageLayout>
+</mvc:View>

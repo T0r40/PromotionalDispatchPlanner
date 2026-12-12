@@ -1,0 +1,23 @@
+{
+  "name": "dispatch",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Proyecto final SAPUI5 freestyle TypeScript; modo demostracion sin backend",
+  "scripts": {
+    "start": "ui5 serve --open index.html --port 8080",
+    "build": "ui5 build --all --clean-dest",
+    "typecheck": "tsc --noEmit",
+    "test:logic": "node test/logic.test.mjs"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^4.0.70",
+    "ui5-tooling-transpile": "^3.11.2",
+    "typescript": "^5.8.0",
+    "@sapui5/types": "^1.136.0"
+  },
+  "ui5": {
+    "dependencies": [
+      "ui5-tooling-transpile"
+    ]
+  }
+}
