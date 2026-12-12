@@ -1,7 +1,3 @@
-# PromotionalDispatchPlanner
-SAPUI5 Freestyle · TypeScript · OData V4
-
-
 # Dispatch Planner — SAPUI5 Freestyle Final Master's Project
 
 A **SAPUI5 freestyle application built with TypeScript** to help a distribution team prepare a dispatch plan for an upcoming shift. Users can look up eligible promotion tickets, select multiple tickets, consolidate their material requirements, and check whether the resulting demand fits within the shift's available capacity.
